@@ -1,0 +1,104 @@
+{
+  "forecast_horizon": "1-hour-ahead",
+  "target_col": "demand_mw",
+  "feature_count": 27,
+  "feature_cols": [
+    "hour",
+    "dayofweek",
+    "month",
+    "dayofyear",
+    "year",
+    "is_weekend",
+    "is_friday",
+    "hour_sin",
+    "hour_cos",
+    "month_sin",
+    "month_cos",
+    "dow_sin",
+    "dow_cos",
+    "demand_lag_1",
+    "demand_lag_2",
+    "demand_lag_3",
+    "demand_lag_24",
+    "demand_lag_48",
+    "demand_lag_168",
+    "demand_diff_1h",
+    "demand_diff_24h",
+    "demand_roll_mean_3h",
+    "demand_roll_std_3h",
+    "demand_roll_mean_24h",
+    "demand_roll_std_24h",
+    "demand_roll_mean_168h",
+    "demand_roll_std_168h"
+  ],
+  "test_size": 0.2,
+  "cv_strategy": "TimeSeriesSplit(n_splits=3)",
+  "train_rows": 69372,
+  "train_start": "2015-04-28 21:00:00",
+  "train_end": "2023-06-25 21:00:00",
+  "test_rows": 17343,
+  "test_start": "2023-06-25 22:00:00",
+  "test_end": "2025-06-17 12:00:00",
+  "models": {
+    "linear_regression": {
+      "cv_rmse_mean": 234.6,
+      "cv_rmse_folds": [
+        229.85,
+        229.12,
+        244.84
+      ],
+      "best_params": {
+        "scaler": "StandardScaler"
+      },
+      "train_seconds": 4.5
+    },
+    "decision_tree": {
+      "cv_rmse_mean": 431.6,
+      "best_params": {
+        "max_depth": 10,
+        "min_samples_leaf": 5,
+        "min_samples_split": 10
+      },
+      "train_seconds": 8.9
+    },
+    "random_forest": {
+      "cv_rmse_mean": 388.66,
+      "best_params": {
+        "n_estimators": 100,
+        "min_samples_leaf": 4,
+        "max_features": 0.8,
+        "max_depth": 18
+      },
+      "train_seconds": 48.7
+    },
+    "xgboost": {
+      "cv_rmse_mean": 442.11,
+      "best_params": {
+        "subsample": 0.8,
+        "n_estimators": 200,
+        "max_depth": 4,
+        "learning_rate": 0.1,
+        "colsample_bytree": 1.0
+      },
+      "train_seconds": 21.3
+    }
+  },
+  "saved_files": {
+    "linear_regression": {
+      "path": "models\\linear_regression.joblib",
+      "size_mb": 0.0
+    },
+    "decision_tree": {
+      "path": "models\\decision_tree.joblib",
+      "size_mb": 0.04
+    },
+    "random_forest": {
+      "path": "models\\random_forest.joblib",
+      "size_mb": 32.09
+    },
+    "xgboost": {
+      "path": "models\\xgboost.joblib",
+      "size_mb": 0.08
+    }
+  }
+}
